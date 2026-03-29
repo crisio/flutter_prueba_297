@@ -1,0 +1,27 @@
+workflows:
+  ios-release:
+    name: iOS Release (Ad Hoc - iPhone)
+    max_build_duration: 60
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+      ios_signing:
+        distribution_type: ad_hoc
+        bundle_identifier: com.crisio.flutterPrueba297
+    scripts:
+      - name: Get Flutter packages
+        script: flutter pub get
+      - name: Build iOS (no codesign)
+        script: |
+          flutter build ios --release --no-codesign
+    artifacts:
+      - build/ios/iphoneos/Runner.app
+      - build/ios/**/*.ipa
+    publishing:
+      email:
+        recipients:
+          - crisio@example.com
+        notify:
+          success: true
+          failure: true
